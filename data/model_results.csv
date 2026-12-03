@@ -1,0 +1,5 @@
+model,training_r_squared,test_r_squared,test_rmse,roc_auc
+4A numeric hour,0.20871388911385502,0.22409354750067212,22.284639447899306,
+4B categorical hour,0.3444545021697083,0.35026182097884473,20.39248368699706,
+5A cancellation numeric hour,,,,0.5139891533698847
+5B cancellation categorical hour,,,,0.5108842473411798

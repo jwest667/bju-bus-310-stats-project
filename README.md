@@ -1,10 +1,41 @@
-# BUS 310 RideShare Final Project
+# BUS 310 RideShare Final Project: Airport Trip Economics
 
-**Author:** James Labadorf
+**Team:** Lasiah, Caleb, and Jon (`jwest667`)  
+**Business question:** Do airport pickup trips generate higher gross fares and lower unit revenue than non-airport pickup trips, and does pickup at an airport change cancellation risk?  
+**Segment:** Primary fare and unit-revenue analysis uses all completed trips (`n = 16,827`). Cancellation analysis uses all trips (`n = 20,000`), with a sensitivity analysis excluding 207 `in_progress` trips (`n = 19,793`).  
+**Live dashboard:** Run locally with the command below.
 
-**Business question:** [Replace with your one business question]  
-**Segment:** [Replace with your exact segment definition]  
-**Live dashboard:** [Add your `streamlit.app` link here]
+## Executive recommendation
+
+Airport pickups are a higher-gross-fare segment, but they are not higher unit-revenue trips. Airport pickups averaged $51.62 per completed trip versus $32.48 for non-airport pickups (Welch $t = 37.60$, $p < 0.001$). Airport trips averaged $1.98 per km versus $2.33 per km (Welch $t = -18.05$, $p < 0.001$). Airport and non-airport pickup cancellation rates were not statistically distinguishable (14.3416% vs. 14.94%; Pearson $\chi^2 = 0.8226$, $p = 0.3644$). The project therefore recommends retaining airport demand for gross-fare growth while prioritizing longer-route pricing and efficiency because airport rides earn less per kilometer.
+
+## Baseline verification
+
+The required baseline is reproduced from `rideshare.db`:
+
+| Metric | Result |
+|---|---:|
+| Completed trips | 16,827 |
+| Mean completed fare | $35.93 |
+| SD completed fare | $26.44 |
+
+## Core results
+
+| Branch | Result | Statistical result |
+|---|---|---|
+| 1. Gross fare | Airport $51.62; non-airport $32.48 | Airport $19.14 higher; Welch $t = 37.60$, $p = 5.35e-269$ |
+| 2. Fare per km | Airport $1.98; non-airport $2.33 | Airport $0.36 lower; Welch $t = -18.05$, $p = 3.26e-71$ |
+| 3. Cancellation | Airport 14.3416%; non-airport 14.94% | $\chi^2 = 0.8226$, $p = 0.3644$ |
+| 4. Fare prediction | Numeric-hour R-squared 0.209; categorical-hour R-squared 0.345 | 80/20 test R-squared $= 0.224$/0.350; RMSE $= \$22.28$/\$20.39 |
+| 5. Cancellation prediction | Numeric-hour airport pickup odds ratio 0.95 | ROC-AUC 0.514; LLR $p = 0.504$ |
+
+## Three independent verification metrics
+
+| Metric | SQL | Python | Difference |
+|---|---:|---:|---:|
+| Airport mean fare | $51.6174 | $51.6174 | $0 |
+| Airport fare per km | $1.9751 | $1.9751 | $0 |
+| Airport cancellation rate | 14.3416% | 14.3416% | 0 pp |
 
 ## How to re-run this project
 
@@ -18,8 +49,10 @@
    ```bash
    pip install -r requirements.txt
    ```
-3. Run the saved SQL queries in `queries/` against the course RideShare database (read-only).
-4. Run the analysis scripts in `analysis/` in order to reproduce your tests, models, and `data/` outputs.
+3. Run the saved SQL queries in `queries/` against `rideshare.db` (read-only).
+4. Run `python analysis/airport_trip_analysis.py` to reproduce tests, models, CSV outputs, and figures.
+   On Windows, activate the environment first with `.venv\Scripts\Activate.ps1`.
+5. Run `python -m pytest -q tests/test_verification.py` to verify the three core metrics.
 5. Launch the dashboard:
    ```bash
    streamlit run app.py
