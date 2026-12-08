@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f8">
+    <meta name="description" content="An interactive analysis of airport rideshare trip economics across four cities.">
+    <title>Airport Trip Economics — BUS 310</title>
+    <link rel="stylesheet" href="assets/dashboard.css">
+    <script src="assets/dashboard.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#overview" aria-label="Airport Trip Economics home">
+          <span class="mark" aria-hidden="true">R</span>
+          <span>RideShare <span class="wordmark-light">/ Field notes</span></span>
+        </a>
+        <div class="topbar-meta">
+          <span class="course-tag">BUS 310 · PANEL PROJECT</span>
+          <span class="live-status"><span aria-hidden="true"></span> DATA VERIFIED</span>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="sidebar" aria-label="Dashboard navigation">
+          <p class="side-label">THE ANALYSIS</p>
+          <nav>
+            <a class="nav-link active" href="#overview"><span>01</span> Overview</a>
+            <a class="nav-link" href="#fare"><span>02</span> Fare economics</a>
+            <a class="nav-link" href="#cancellations"><span>03</span> Cancellations</a>
+            <a class="nav-link" href="#patterns"><span>04</span> Trip patterns</a>
+            <a class="nav-link" href="#models"><span>05</span> Predictive models</a>
+          </nav>
+          <div class="sidebar-bottom">
+            <div class="sidebar-rule"></div>
+            <p class="side-label">THE QUESTION</p>
+            <p class="side-question">Do airport pickups earn more, and do they change cancellation risk?</p>
+            <p class="sidebar-credit">Lasiah · Caleb · Jon</p>
+          </div>
+        </aside>
+
+        <main id="overview">
+          <section class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow"><span class="eyebrow-line"></span> AIRPORT TRIP ECONOMICS</p>
+              <h1>Big fares.<br><em>Longer rides.</em><br>Lower yield.</h1>
+              <p class="hero-deck">Airport pickups bring in more per trip, but less per kilometer. And despite the higher stakes, cancellation risk is statistically similar.</p>
+              <a class="text-link" href="#fare">Explore the findings <span aria-hidden="true">↘</span></a>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="hero-orbit orbit-one"></div>
+              <div class="hero-orbit orbit-two"></div>
+              <div class="hero-grid"></div>
+              <div class="route-label route-start">CITY</div>
+              <div class="route-label route-end">AIRPORT</div>
+              <svg class="route-graphic" viewBox="0 0 460 340" fill="none">
+                <path d="M56 272C133 260 111 210 191 205C270 200 250 109 326 113C366 115 366 73 408 52" stroke="#77D6CB" stroke-width="2" stroke-dasharray="5 7"/>
+                <circle cx="56" cy="272" r="7" fill="#77D6CB"/>
+                <circle cx="408" cy="52" r="7" fill="#F4B897"/>
+                <circle cx="191" cy="205" r="4" fill="#B7C7D3"/>
+                <circle cx="326" cy="113" r="4" fill="#B7C7D3"/>
+                <path d="M236 157h18l10 9h-29v-9Zm4-10h8l5 8h-18l5-8Zm-7 20h5v3h-5v-3Zm23 0h5v3h-5v-3Z" fill="#F4B897"/>
+              </svg>
+              <div class="hero-stat">
+                <span>FARE PREMIUM</span>
+                <strong id="hero-premium">+$19.14</strong>
+                <small>per completed pickup</small>
+              </div>
+              <div class="art-caption">A longer route can lift the fare<br>without lifting unit yield.</div>
+            </div>
+          </section>
+
+          <section class="baseline-strip" aria-label="Baseline dataset">
+            <div class="baseline-heading"><span class="baseline-dot"></span> THE DATASET</div>
+            <div class="baseline-item"><span>COMPLETED TRIPS</span><strong id="baseline-count">16,827</strong></div>
+            <div class="baseline-item"><span>MEAN FARE</span><strong id="baseline-mean">$35.93</strong></div>
+            <div class="baseline-item"><span>FARE STANDARD DEVIATION</span><strong id="baseline-sd">$26.44</strong></div>
+            <div class="baseline-item"><span>FOUR CITIES</span><strong>40 zones</strong></div>
+          </section>
+
+          <section class="finding-section" id="fare">
+            <div class="section-heading">
+              <div><p class="eyebrow">01 — FARE ECONOMICS</p><h2>More per trip.<br><em>Less per kilometer.</em></h2></div>
+              <p class="section-intro">The gross-fare premium is real — and statistically strong. But airport trips are longer, so their revenue density is lower.</p>
+            </div>
+            <div class="metric-grid">
+              <article class="metric-card fare-card">
+                <div class="metric-topline"><span>GROSS FARE · COMPLETED TRIPS</span><span class="metric-icon" aria-hidden="true">↗</span></div>
+                <div class="metric-compare">
+                  <div><span class="compare-label"><i class="legend-dot airport"></i> Airport pickup</span><strong id="airport-fare">$51.62</strong><small id="airport-fare-n">n = 3,032 · SD $25.37</small></div>
+                    <div><span class="compare-label"><i class="legend-dot nonairport"></i> Other pickup</span><strong id="nonairport-fare">$32.48</strong><small id="nonairport-fare-n">n = 13,795 · SD $25.40</small></div>
+                </div>
+                <div class="metric-foot"><strong id="fare-difference">+$19.14</strong><span>Welch t = 37.60 · p &lt; 0.001</span></div>
+              </article>
+              <article class="metric-card unit-card">
+                <div class="metric-topline"><span>FARE PER KILOMETER</span><span class="metric-icon" aria-hidden="true">⌁</span></div>
+                <div class="metric-compare">
+                  <div><span class="compare-label"><i class="legend-dot airport"></i> Airport pickup</span><strong id="airport-unit">$1.98<small>/km</small></strong><small id="airport-unit-n">n = 3,032 · SD $0.87</small></div>
+                    <div><span class="compare-label"><i class="legend-dot nonairport"></i> Other pickup</span><strong id="nonairport-unit">$2.33<small>/km</small></strong><small id="nonairport-unit-n">n = 13,795 · SD $1.42</small></div>
+                </div>
+                <div class="metric-foot"><strong id="unit-difference">−$0.36/km</strong><span>Welch t = −18.05 · p &lt; 0.001</span></div>
+              </article>
+            </div>
+            <div class="insight-note"><span class="note-mark">!</span><p><strong>Read the denominator.</strong> Airport trips average <span id="airport-distance">26.75 km</span>, <span id="airport-duration">45.15 min</span>, and <span id="airport-surge">1.260x</span> surge; other pickups average <span id="nonairport-distance">16.10 km</span>, <span id="nonairport-duration">28.34 min</span>, and <span id="nonairport-surge">1.258x</span>. Bigger tickets don't necessarily mean better revenue density.</p></div>
+          </section>
+
+          <section class="finding-section" id="cancellations">
+            <div class="section-heading">
+              <div><p class="eyebrow">02 — CANCELLATION RISK</p><h2>No meaningful<br><em>difference detected.</em></h2></div>
+              <p class="section-intro">The airport cancellation rate is slightly lower, but the gap is small and not statistically significant. There is no evidence here to justify treating airport pickups as riskier.</p>
+            </div>
+            <article class="wide-card cancellation-card">
+              <div class="cancellation-chart">
+                <div class="chart-title"><span>CANCELLATIONS · ALL REQUESTS</span><span class="chart-subtitle">Share of pickup segment</span></div>
+                <div class="rate-row"><span>Airport pickup</span><div class="rate-track"><div id="airport-rate-bar" class="rate-fill airport-fill" style="width:95.6%"></div></div><strong id="airport-rate">14.34%</strong></div>
+                <div class="rate-row"><span>Other pickup</span><div class="rate-track"><div id="nonairport-rate-bar" class="rate-fill other-fill" style="width:99.6%"></div></div><strong id="nonairport-rate">14.94%</strong></div>
+                <div class="chart-base"><span>0%</span><span>10%</span><span>15%</span></div>
+              </div>
+              <div class="cancellation-summary">
+                <div class="test-stat"><span>PEARSON χ²</span><strong id="cancel-chi2">0.82</strong></div>
+                <div class="test-stat"><span>P-VALUE</span><strong id="cancel-p">0.364</strong></div>
+                <span class="result-pill">NOT SIGNIFICANT</span>
+                <p id="cancellation-counts">513 / 3,577 airport trips cancelled; 2,453 / 16,423 other trips cancelled.</p>
+              </div>
+            </article>
+            <div class="sensitivity-row">
+              <div><span class="eyebrow">SENSITIVITY CHECK</span><strong>Resolved trips only</strong><small>Excludes 207 in-progress trips · n = 19,793</small></div>
+              <div class="sensitivity-values"><span>Airport <strong id="resolved-airport-rate">14.47%</strong></span><span>Other <strong id="resolved-other-rate">15.10%</strong></span><span>χ² = <strong id="resolved-chi2">0.90</strong></span><span>p = <strong id="resolved-p">0.344</strong></span></div>
+            </div>
+            <div class="initiator-row"><span>WHO CANCELLED?</span><p>Riders initiated most cancellations in both groups — about <strong id="airport-rider-share">71.7%</strong> airport vs. <strong id="nonairport-rider-share">69.3%</strong> other pickups.</p></div>
+          </section>
+
+          <section class="finding-section" id="patterns">
+            <div class="section-heading">
+              <div><p class="eyebrow">03 — TRIP PATTERNS</p><h2>One pattern across<br><em>four different cities.</em></h2></div>
+              <p class="section-intro">Airport trips yield less per kilometer in every city. Fare also shifts throughout the day — a non-linear pattern that categorical-hour models capture better.</p>
+            </div>
+            <div class="chart-grid">
+              <article class="wide-card chart-card">
+                <div class="chart-title"><span>UNIT REVENUE BY CITY</span><label class="chart-subtitle" for="city-select">PICKUP CITY
+                  <select id="city-select" aria-label="Select pickup city"></select>
+                </label></div>
+                <div class="city-chart" id="city-chart" role="img" aria-label="Mean fare per kilometer by pickup type across cities"></div>
+                <div class="chart-legend"><span><i class="legend-dot airport"></i> Airport pickup</span><span><i class="legend-dot nonairport"></i> Other pickup</span></div>
+                <p class="chart-footnote" id="city-gap-note">Airport unit revenue is lower in all four cities.</p>
+              </article>
+              <article class="wide-card chart-card hourly-card">
+                <div class="chart-title"><span>GROSS FARE BY REQUEST HOUR</span><span class="chart-subtitle">LOCAL REQUEST HOUR</span></div>
+                <div class="hourly-chart" id="hourly-chart" role="img" aria-label="Mean completed fare by request hour"></div>
+                <div class="chart-legend"><span><i class="legend-dot airport"></i> Airport pickup</span><span><i class="legend-dot nonairport"></i> Other pickup</span></div>
+                <p class="chart-footnote">Each line shows average completed fare for that hour.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="finding-section" id="models">
+            <div class="section-heading">
+              <div><p class="eyebrow">04 — PREDICTIVE MODELS</p><h2>Time of day matters.<br><em>Cancellation is harder.</em></h2></div>
+              <p class="section-intro">Categorical request hour improves fare prediction. Booking-time features alone barely beat chance at predicting cancellations.</p>
+            </div>
+            <div class="model-grid">
+              <article class="wide-card model-card">
+                <div class="chart-title"><span>COMPLETED FARE · OLS REGRESSION</span><span class="chart-subtitle">TEST SET · 20%</span></div>
+                <div class="model-rows">
+                  <div class="model-row"><span>Numeric hour</span><div class="model-track"><div id="numeric-r2-bar" class="model-fill"></div></div><strong id="numeric-r2">0.224</strong></div>
+                  <div class="model-row"><span>Categorical hour</span><div class="model-track"><div id="categorical-r2-bar" class="model-fill model-fill-accent"></div></div><strong id="categorical-r2">0.350</strong></div>
+                </div>
+                <div class="model-statline"><span>Test RMSE <strong id="numeric-rmse">$22.28</strong> → <strong id="categorical-rmse">$20.39</strong></span><span>Training R² <strong id="fare-train-r2">0.209 → 0.345</strong></span></div>
+                <p class="chart-footnote">Categorical hour accommodates non-linear hourly patterns; both use pickup/dropoff zone and request hour.</p>
+              </article>
+              <article class="wide-card model-card cancel-model">
+                <div class="chart-title"><span>CANCELLATION · LOGISTIC REGRESSION</span><span class="chart-subtitle">TEST SET · 20%</span></div>
+                <div class="auc-score"><strong id="cancel-auc">0.514</strong><span>ROC–AUC</span></div>
+                <div class="chance-scale"><span>0.50<br>chance</span><div><i></i></div><span>1.00<br>perfect</span></div>
+                <div class="model-statline"><span>ROC–AUC <strong id="numeric-auc">0.514</strong> → <strong id="categorical-auc">0.511</strong></span><span>Pseudo R² <strong>0.0004</strong></span></div>
+                <p class="chart-footnote">Airport pickup odds ratio 0.95 (p = 0.391). LLR p = 0.504 numeric hour; p = 0.133 categorical hour. Zone and hour features provide little predictive lift.</p>
+              </article>
+            </div>
+            <details class="coefficient-details">
+              <summary>Inspect numeric-hour fare model coefficients <span>Model 4A · reference zone: residential</span></summary>
+              <div class="coefficient-table-wrap">
+                <table>
+                  <thead><tr><th>Feature</th><th>Estimate</th><th>t-statistic</th><th>Significance</th></tr></thead>
+                  <tbody id="coefficient-rows"></tbody>
+                </table>
+              </div>
+              <p class="chart-footnote">OLS uses completed trips (n = 16,827). Predictors are pickup zone, dropoff zone, and request hour. Model 4A R² = 0.209, F = 633.8; Model 4B categorical-hour R² = 0.345.</p>
+            </details>
+            <div class="takeaway-banner"><span class="takeaway-icon" aria-hidden="true">↗</span><div><span class="eyebrow">BUSINESS TAKEAWAY</span><p>Keep airport demand in the mix for gross-fare growth. Improve pricing and operating efficiency on long routes to address lower revenue per kilometer — while monitoring cancellations with the same playbook used for other pickups.</p></div></div>
+          </section>
+
+          <footer class="footer">
+            <div><strong>Airport Trip Economics</strong><span>BUS 310 · Lasiah, Caleb & Jon</span></div>
+            <p>Source: 20,000 Metro Mobility trip records across 4 cities · Analysis in Python · Read-only database</p>
+            <a href="https://github.com/jwest667/bju-bus-310-stats-project">View project on GitHub <span aria-hidden="true">↗</span></a>
+          </footer>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

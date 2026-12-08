@@ -42,3 +42,9 @@ def test_three_core_metrics():
     assert abs(python_mean_fare - 51.6174) <= 1e-4
     assert abs(python_fare_per_km - 1.9751) <= 1e-4
     assert abs(python_cancel_rate - 14.3416) <= 1e-4
+
+    metrics_path = ROOT / "data" / "verification_metrics.csv"
+    metrics = pd.read_csv(metrics_path).set_index("metric")["value"]
+    assert abs(metrics["airport_mean_fare"] - python_mean_fare) <= 1e-5
+    assert abs(metrics["airport_fare_per_km"] - python_fare_per_km) <= 1e-5
+    assert abs(metrics["airport_cancellation_rate_pct"] - python_cancel_rate) <= 1e-5

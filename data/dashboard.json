@@ -1,0 +1,496 @@
+{
+  "baseline": {
+    "all_trips": 20000,
+    "completed_trips": 16827,
+    "mean_fare": 35.929750995424016,
+    "sd_fare": 26.441414127846357
+  },
+  "fare": {
+    "airport": {
+      "n": 3032,
+      "mean_fare": 51.61739116094988,
+      "sd_fare": 25.370158110562887,
+      "mean_fare_per_km": 1.9750721604618175,
+      "sd_fare_per_km": 0.8667026342204671,
+      "mean_distance_km": 26.74553759894459,
+      "mean_duration_min": 45.14940633245383,
+      "mean_surge": 1.2603562005277045
+    },
+    "non_airport": {
+      "n": 13795,
+      "mean_fare": 32.48176803189561,
+      "sd_fare": 25.404939161995344,
+      "mean_fare_per_km": 2.333083943792467,
+      "sd_fare_per_km": 1.4184399662367067,
+      "mean_distance_km": 16.100200797390357,
+      "mean_duration_min": 28.342660384197174,
+      "mean_surge": 1.2580739398332728
+    },
+    "difference": 19.135623129054267,
+    "t_statistic": 37.59535671647879,
+    "p_value": 5.3452960259258673e-269
+  },
+  "unit_revenue": {
+    "airport": {
+      "n": 3032,
+      "mean": 1.9750721604618175,
+      "sd": 0.8667026342204671
+    },
+    "non_airport": {
+      "n": 13795,
+      "mean": 2.333083943792467,
+      "sd": 1.4184399662367067
+    },
+    "difference": -0.35801178333064954,
+    "t_statistic": -18.04561780761419,
+    "p_value": 3.258412119087108e-71
+  },
+  "cancellation": {
+    "airport": {
+      "n": 3577,
+      "cancelled_n": 513,
+      "rate": 0.14341627061783618
+    },
+    "non_airport": {
+      "n": 16423,
+      "cancelled_n": 2453,
+      "rate": 0.14936369725385132
+    },
+    "chi_squared": 0.8225680299961858,
+    "degrees_freedom": 1,
+    "p_value": 0.36443040258051684,
+    "resolved": {
+      "n": 19793,
+      "chi_squared": 0.8956039459160312,
+      "p_value": 0.3439631961177375,
+      "airport": {
+        "n": 3545,
+        "cancelled_n": 513,
+        "rate": 0.14471086036671368
+      },
+      "non_airport": {
+        "n": 16248,
+        "cancelled_n": 2453,
+        "rate": 0.150972427375677
+      }
+    },
+    "initiators": {
+      "airport": {
+        "n": 513,
+        "driver_share": 0.2826510721247563,
+        "rider_share": 0.7173489278752436
+      },
+      "non_airport": {
+        "n": 2453,
+        "driver_share": 0.3065633917651855,
+        "rider_share": 0.6934366082348146
+      }
+    }
+  },
+  "cities": [
+    {
+      "city": "Chicago",
+      "airport": {
+        "mean_fare_per_km": 2.0080846143274274,
+        "n": 823
+      },
+      "non_airport": {
+        "mean_fare_per_km": 2.4497899923707904,
+        "n": 3156
+      }
+    },
+    {
+      "city": "Houston",
+      "airport": {
+        "mean_fare_per_km": 1.842619137790957,
+        "n": 879
+      },
+      "non_airport": {
+        "mean_fare_per_km": 2.0916156968547543,
+        "n": 3553
+      }
+    },
+    {
+      "city": "Los Angeles",
+      "airport": {
+        "mean_fare_per_km": 1.9792111392115452,
+        "n": 349
+      },
+      "non_airport": {
+        "mean_fare_per_km": 2.0297966296926058,
+        "n": 3231
+      }
+    },
+    {
+      "city": "New York",
+      "airport": {
+        "mean_fare_per_km": 2.0645853651637887,
+        "n": 981
+      },
+      "non_airport": {
+        "mean_fare_per_km": 2.7142859422135195,
+        "n": 3855
+      }
+    }
+  ],
+  "hourly": [
+    {
+      "hour": 0,
+      "airport": {
+        "mean_fare": 53.92982758620689,
+        "n": 116
+      },
+      "non_airport": {
+        "mean_fare": 35.252310286677904,
+        "n": 593
+      }
+    },
+    {
+      "hour": 1,
+      "airport": {
+        "mean_fare": 59.01992481203007,
+        "n": 133
+      },
+      "non_airport": {
+        "mean_fare": 33.82511187607573,
+        "n": 581
+      }
+    },
+    {
+      "hour": 2,
+      "airport": {
+        "mean_fare": 42.76070796460177,
+        "n": 113
+      },
+      "non_airport": {
+        "mean_fare": 26.248091353996738,
+        "n": 613
+      }
+    },
+    {
+      "hour": 3,
+      "airport": {
+        "mean_fare": 41.655234375,
+        "n": 128
+      },
+      "non_airport": {
+        "mean_fare": 26.62595026642984,
+        "n": 563
+      }
+    },
+    {
+      "hour": 4,
+      "airport": {
+        "mean_fare": 42.07954545454545,
+        "n": 110
+      },
+      "non_airport": {
+        "mean_fare": 25.930336879432623,
+        "n": 564
+      }
+    },
+    {
+      "hour": 5,
+      "airport": {
+        "mean_fare": 42.28030303030303,
+        "n": 132
+      },
+      "non_airport": {
+        "mean_fare": 27.75605357142857,
+        "n": 560
+      }
+    },
+    {
+      "hour": 6,
+      "airport": {
+        "mean_fare": 40.84412698412698,
+        "n": 126
+      },
+      "non_airport": {
+        "mean_fare": 24.926453382084095,
+        "n": 547
+      }
+    },
+    {
+      "hour": 7,
+      "airport": {
+        "mean_fare": 76.34738095238096,
+        "n": 126
+      },
+      "non_airport": {
+        "mean_fare": 49.03618117229129,
+        "n": 563
+      }
+    },
+    {
+      "hour": 8,
+      "airport": {
+        "mean_fare": 79.44053571428572,
+        "n": 112
+      },
+      "non_airport": {
+        "mean_fare": 48.53182552504039,
+        "n": 619
+      }
+    },
+    {
+      "hour": 9,
+      "airport": {
+        "mean_fare": 41.772993197278915,
+        "n": 147
+      },
+      "non_airport": {
+        "mean_fare": 25.69194871794872,
+        "n": 585
+      }
+    },
+    {
+      "hour": 10,
+      "airport": {
+        "mean_fare": 42.11448,
+        "n": 125
+      },
+      "non_airport": {
+        "mean_fare": 25.8416694772344,
+        "n": 593
+      }
+    },
+    {
+      "hour": 11,
+      "airport": {
+        "mean_fare": 41.78689393939394,
+        "n": 132
+      },
+      "non_airport": {
+        "mean_fare": 25.86294964028777,
+        "n": 556
+      }
+    },
+    {
+      "hour": 12,
+      "airport": {
+        "mean_fare": 40.910170940170936,
+        "n": 117
+      },
+      "non_airport": {
+        "mean_fare": 27.25038181818182,
+        "n": 550
+      }
+    },
+    {
+      "hour": 13,
+      "airport": {
+        "mean_fare": 40.40910447761194,
+        "n": 134
+      },
+      "non_airport": {
+        "mean_fare": 27.297748226950354,
+        "n": 564
+      }
+    },
+    {
+      "hour": 14,
+      "airport": {
+        "mean_fare": 41.32,
+        "n": 137
+      },
+      "non_airport": {
+        "mean_fare": 26.009738562091503,
+        "n": 612
+      }
+    },
+    {
+      "hour": 15,
+      "airport": {
+        "mean_fare": 42.135748031496064,
+        "n": 127
+      },
+      "non_airport": {
+        "mean_fare": 26.365298126064737,
+        "n": 587
+      }
+    },
+    {
+      "hour": 16,
+      "airport": {
+        "mean_fare": 41.973301886792456,
+        "n": 106
+      },
+      "non_airport": {
+        "mean_fare": 27.177769516728624,
+        "n": 538
+      }
+    },
+    {
+      "hour": 17,
+      "airport": {
+        "mean_fare": 78.76830357142856,
+        "n": 112
+      },
+      "non_airport": {
+        "mean_fare": 45.941223021582736,
+        "n": 556
+      }
+    },
+    {
+      "hour": 18,
+      "airport": {
+        "mean_fare": 78.31880794701986,
+        "n": 151
+      },
+      "non_airport": {
+        "mean_fare": 45.21162520729685,
+        "n": 603
+      }
+    },
+    {
+      "hour": 19,
+      "airport": {
+        "mean_fare": 77.46915384615384,
+        "n": 130
+      },
+      "non_airport": {
+        "mean_fare": 53.11657608695652,
+        "n": 552
+      }
+    },
+    {
+      "hour": 20,
+      "airport": {
+        "mean_fare": 42.20172932330827,
+        "n": 133
+      },
+      "non_airport": {
+        "mean_fare": 26.428775510204083,
+        "n": 588
+      }
+    },
+    {
+      "hour": 21,
+      "airport": {
+        "mean_fare": 41.8744094488189,
+        "n": 127
+      },
+      "non_airport": {
+        "mean_fare": 26.671088082901555,
+        "n": 579
+      }
+    },
+    {
+      "hour": 22,
+      "airport": {
+        "mean_fare": 55.50414285714286,
+        "n": 140
+      },
+      "non_airport": {
+        "mean_fare": 36.215287769784176,
+        "n": 556
+      }
+    },
+    {
+      "hour": 23,
+      "airport": {
+        "mean_fare": 53.87593220338983,
+        "n": 118
+      },
+      "non_airport": {
+        "mean_fare": 35.98432809773124,
+        "n": 573
+      }
+    }
+  ],
+  "models": {
+    "4A numeric hour": {
+      "training_r_squared": 0.208713889113855,
+      "test_r_squared": 0.2240935475006721,
+      "test_rmse": 22.284639447899306,
+      "roc_auc": null
+    },
+    "4B categorical hour": {
+      "training_r_squared": 0.3444545021697083,
+      "test_r_squared": 0.3502618209788447,
+      "test_rmse": 20.39248368699706,
+      "roc_auc": null
+    },
+    "5A cancellation numeric hour": {
+      "training_r_squared": null,
+      "test_r_squared": null,
+      "test_rmse": null,
+      "roc_auc": 0.5139891533698847
+    },
+    "5B cancellation categorical hour": {
+      "training_r_squared": null,
+      "test_r_squared": null,
+      "test_rmse": null,
+      "roc_auc": 0.5108842473411798
+    }
+  },
+  "model_inference": {
+    "fare_numeric_hour_r_squared": 0.209,
+    "fare_categorical_hour_r_squared": 0.345,
+    "fare_numeric_hour_test_r_squared": 0.224,
+    "fare_categorical_hour_test_r_squared": 0.35,
+    "fare_numeric_hour_test_rmse": 22.28,
+    "fare_categorical_hour_test_rmse": 20.39,
+    "cancellation_airport_odds_ratio": 0.95,
+    "cancellation_airport_p_value": 0.391,
+    "cancellation_numeric_hour_llr_p_value": 0.504,
+    "cancellation_categorical_hour_llr_p_value": 0.133,
+    "fare_coefficients": [
+      {
+        "feature": "Intercept",
+        "estimate": 33.16,
+        "t_statistic": null
+      },
+      {
+        "feature": "Pickup: airport",
+        "estimate": 17.35,
+        "t_statistic": 33.44
+      },
+      {
+        "feature": "Pickup: commercial",
+        "estimate": -6.92,
+        "t_statistic": -16.05
+      },
+      {
+        "feature": "Pickup: transit hub",
+        "estimate": -10.02,
+        "t_statistic": -15.39
+      },
+      {
+        "feature": "Dropoff: airport",
+        "estimate": 17.29,
+        "t_statistic": 33.44
+      },
+      {
+        "feature": "Dropoff: commercial",
+        "estimate": -6.27,
+        "t_statistic": -14.48
+      },
+      {
+        "feature": "Dropoff: transit hub",
+        "estimate": -10.68,
+        "t_statistic": -16.71
+      },
+      {
+        "feature": "Request hour",
+        "estimate": 0.25,
+        "t_statistic": 9.58
+      }
+    ]
+  },
+  "methodology": {
+    "primary_segment": "Completed trips, status = completed",
+    "airport_definition": "Pickup zone type = airport",
+    "fare_per_km": "Total fare divided by distance in kilometers",
+    "cancellation_segment": "All trips; in-progress trips counted as not cancelled",
+    "predictor_features": [
+      "Pickup zone type",
+      "Dropoff zone type",
+      "Request hour"
+    ],
+    "anti_leakage_note": "Fare and cancellation models use booking-time features only; distance, duration, and surge are excluded.",
+    "fare_split": "80/20 train-test split, random_state=42",
+    "cancellation_split": "80/20 stratified train-test split, random_state=42"
+  }
+}

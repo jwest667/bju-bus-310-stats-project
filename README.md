@@ -3,7 +3,7 @@
 **Team:** Lasiah, Caleb, and Jon (`jwest667`)  
 **Business question:** Do airport pickup trips generate higher gross fares and lower unit revenue than non-airport pickup trips, and does pickup at an airport change cancellation risk?  
 **Segment:** Primary fare and unit-revenue analysis uses all completed trips (`n = 16,827`). Cancellation analysis uses all trips (`n = 20,000`), with a sensitivity analysis excluding 207 `in_progress` trips (`n = 19,793`).  
-**Live dashboard:** Run locally with the command below.
+**Dashboard:** A responsive, static dashboard designed for GitHub Pages is available at the repository root (`index.html`). The Pages workflow builds its aggregate data from the read-only SQLite database and deploys only the static site files.
 
 ## Executive recommendation
 
@@ -53,10 +53,16 @@ The required baseline is reproduced from `rideshare.db`:
 4. Run `python analysis/airport_trip_analysis.py` to reproduce tests, models, CSV outputs, and figures.
    On Windows, activate the environment first with `.venv\Scripts\Activate.ps1`.
 5. Run `python -m pytest -q tests/test_verification.py` to verify the three core metrics.
-5. Launch the dashboard:
+6. Launch the optional local Streamlit dashboard:
    ```bash
    streamlit run app.py
    ```
+7. Rebuild the static dashboard data locally:
+   ```bash
+   python analysis/build_dashboard_data.py
+   ```
+   Serve the repository over HTTP to preview `index.html` (for example, `python -m http.server 8000`).
+8. To publish with GitHub Pages, push to `main` or `master` and enable **Settings → Pages → GitHub Actions**. The workflow stages only `index.html`, `assets/`, and the aggregated `data/dashboard.json`; it does not deploy the database or analysis files.
 
 ## Project layout
 
@@ -64,5 +70,8 @@ The required baseline is reproduced from `rideshare.db`:
 - `analysis/` — Python scripts for statistical tests and models
 - `data/` — small result files read by the dashboard
 - `app.py` — Streamlit dashboard
+- `index.html`, `assets/` — static GitHub Pages dashboard
+- `analysis/build_dashboard_data.py` — read-only export of aggregate dashboard data
+- `.github/workflows/pages.yml` — automated GitHub Pages build and deployment
 - `AGENTS.md` — standing instructions for your AI coding tool
 - `AI_DISCLOSURE.md` — AI tool used, prompt summary, and AI-built parts

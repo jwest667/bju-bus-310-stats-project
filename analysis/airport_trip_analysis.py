@@ -86,7 +86,10 @@ def completed_fare_analysis(df: pd.DataFrame) -> dict:
     pd.DataFrame([
         {"metric": "airport_mean_fare", "value": result["airport_mean_fare"]},
         {"metric": "airport_fare_per_km", "value": result["airport_fare_per_km"]},
-        {"metric": "airport_cancellation_rate_pct", "value": airport["is_cancelled"].mean() * 100},
+        {
+            "metric": "airport_cancellation_rate_pct",
+            "value": df.loc[df["pu_airport"] == 1, "is_cancelled"].mean() * 100,
+        },
     ]).to_csv(DATA_DIR / "verification_metrics.csv", index=False)
     return result
 
